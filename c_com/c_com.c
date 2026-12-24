@@ -192,7 +192,7 @@ RESULT    cComInit(void)
   UWORD   TmpFileHandle;
   UBYTE   Cnt;
   FILE    *File;
-  int timeout = 50;
+  int timeout = 300;
 
   ComInstance.udc_syspath = cComGetUdcDevice();
 
@@ -202,6 +202,7 @@ RESULT    cComInit(void)
 
   // this is a horrible way to wait for /dev/hidg0 to appear, but we have a
   // better plan... https://github.com/ev3dev/ev3dev/issues/721
+  // Stopping the USB network first can take 15 seconds on the EV3.
   while (--timeout && g_access("/dev/hidg0", R_OK) == -1) {
     g_usleep(100000);
   }

@@ -2,6 +2,7 @@ lms2012-compat (1.99.8) trixie; urgency=medium
 
   * Build for trixie.
   * Send the MD5 sums of files to the PC again.
+  * Wait up to 30 seconds for the USB connection to the LEGO software.
   * Use the number that current kernels have for the UART sensors.
   * Fix a buffer overflow when a folder with long file names is deleted.
 
