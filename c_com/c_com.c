@@ -963,6 +963,27 @@ void      cComSystemReplyError(RXBUF *pRxBuf, TXBUF *pTxBuf)
 }
 
 
+static void cComGetMd5(const char *pFileName, guint8 *pSum)
+{
+  GChecksum *pChecksum = g_checksum_new(G_CHECKSUM_MD5);
+  gsize   Length = 16;
+  guchar  Data[4096];
+  size_t  Count;
+  FILE    *pFile = fopen(pFileName, "rb");
+
+  if (pFile)
+  {
+    while ((Count = fread(Data, 1, sizeof(Data), pFile)) > 0)
+    {
+      g_checksum_update(pChecksum, Data, Count);
+    }
+    fclose(pFile);
+  }
+  g_checksum_get_digest(pChecksum, pSum, &Length);
+  g_checksum_free(pChecksum);
+}
+
+
 void      cComGetNameFromScandirList(struct  dirent *NameList, char *pBuffer, ULONG *pNameLen, UBYTE *pFolder)
 {
   char    FileName[MD5LEN + 1 + FILENAMESIZE];
@@ -995,7 +1016,7 @@ void      cComGetNameFromScandirList(struct  dirent *NameList, char *pBuffer, UL
       strcat(FileName,NameList->d_name);
 
       /* Get the MD5sum and put in the buffer */
-      // md5_file(FileName, 0, (unsigned char *)Md5Sum);
+      cComGetMd5(FileName, (guint8*)Md5Sum);
       *pNameLen  = sprintf(pBuffer, "%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X ",
                           ((UBYTE*)Md5Sum)[0] , ((UBYTE*)Md5Sum)[1] , ((UBYTE*)Md5Sum)[2] , ((UBYTE*)Md5Sum)[3] ,
                           ((UBYTE*)Md5Sum)[4] , ((UBYTE*)Md5Sum)[5] , ((UBYTE*)Md5Sum)[6] , ((UBYTE*)Md5Sum)[7] ,

@@ -46,7 +46,7 @@
 #include <unistd.h>
 #include <stdbool.h>
 
-#include <asoundlib.h>
+#include <alsa/asoundlib.h>
 #include <linux/input.h>
 
 #ifdef    DEBUG_C_SOUND
@@ -159,7 +159,6 @@ static int cSoundOpenEventFile(void)
 static int cSoundPlayTone(DATA16 frequency)
 {
     struct input_event event = {
-        .time   = { 0 },
         .type   = EV_SND,
         .code   = SND_TONE,
         .value  = frequency,

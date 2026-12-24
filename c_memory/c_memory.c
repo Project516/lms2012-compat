@@ -164,7 +164,7 @@ RESULT    cMemoryFree(void *pMemory)
 RESULT    cMemoryAlloc(PRGID PrgId,DATA8 Type,GBINDEX Size,void **ppMemory,HANDLER *pHandle)
 {
   RESULT  Result = FAIL;
-  HANDLER TmpHandle;
+  HANDLER TmpHandle = 0;
 
   *pHandle    =  -1;
 
@@ -319,7 +319,7 @@ DSPSTAT   cMemoryFreeHandle(PRGID PrgId,HANDLER Handle)
 
 void      cMemoryFreePool(PRGID PrgId,void *pMemory)
 {
-  HANDLER TmpHandle;
+  HANDLER TmpHandle = 0;
 
   TmpHandle  =  0;
   while ((TmpHandle < MAX_HANDLES) && (MemoryInstance.pPoolList[PrgId][TmpHandle].pPool != pMemory))
@@ -335,7 +335,7 @@ void      cMemoryFreePool(PRGID PrgId,void *pMemory)
 
 void      cMemoryFreeProgram(PRGID PrgId)
 {
-  HANDLER TmpHandle;
+  HANDLER TmpHandle = 0;
 
   for (TmpHandle = 0;TmpHandle < MAX_HANDLES;TmpHandle++)
   {
@@ -363,7 +363,7 @@ RESULT    cMemoryInit(void)
   RESULT  Result = FAIL;
   DATA8   Tmp;
   PRGID   TmpPrgId;
-  HANDLER TmpHandle;
+  HANDLER TmpHandle = 0;
   int     File;
   char    PrgNameBuf[vmFILENAMESIZE];
 
@@ -422,7 +422,7 @@ RESULT    cMemoryInit(void)
 RESULT    cMemoryOpen(PRGID PrgId,GBINDEX Size,void **pMemory)
 {
   RESULT  Result = FAIL;
-  HANDLER TmpHandle;
+  HANDLER TmpHandle = 0;
 
   Result  =  cMemoryAlloc(PrgId,POOL_TYPE_MEMORY,Size,pMemory,&TmpHandle);
 
@@ -917,7 +917,7 @@ void      cMemoryDeleteSubFolders(char *pFolderName)
         printf("%s\n",d->d_name);
 #endif
 
-        sprintf(buf, "%s/%s", pFolderName, d->d_name);
+        snprintf(buf, sizeof(buf), "%s/%s", pFolderName, d->d_name);
         remove(buf);
         cMemoryDeleteCacheFile(buf);
       }
@@ -978,7 +978,7 @@ RESULT    cMemoryGetCacheName(DATA8 Item,DATA8 MaxLength,char *pFileName,char *p
 
   if ((Item > 0) && (Item <= CACHE_DEEPT))
   {
-    if (MemoryInstance.Cache[Item - 1])
+    if (MemoryInstance.Cache[Item - 1][0])
     {
       snprintf(Filename,vmFILENAMESIZE,"%s",MemoryInstance.Cache[Item - 1]);
       if (cMemoryCheckFilename(Filename,Path,Name,Ext) == OK)
@@ -1059,7 +1059,7 @@ RESULT    cMemoryGetIcon(DATA8 *pFolderName,DATA8 Item,DATA32 *pImagePointer)
 
   DATA32  ISize;
   IP      pImage;
-  HANDLER TmpHandle;
+  HANDLER TmpHandle = 0;
   PRGID   TmpPrgId;
   char    PrgNamePath[SUBFOLDERNAME_SIZE];
   char    PrgNameBuf[MAX_FILENAME_SIZE];
@@ -1132,7 +1132,7 @@ DSPSTAT   cMemoryGetFileHandle(PRGID PrgId,char *pFileName,HANDLER *pHandle,DATA
 {
   DSPSTAT Result = FAILBREAK;
   FDESCR  *pFDescr;
-  HANDLER TmpHandle;
+  HANDLER TmpHandle = 0;
 
   *pHandle        = -1;
   *pOpenForWrite  =  0;
@@ -1432,7 +1432,7 @@ DSPSTAT   cMemoryCloseFile(PRGID PrgId,HANDLER Handle)
 
 void      cMemoryFindLogName(PRGID PrgId,char* pName)
 {
-  HANDLER TmpHandle;
+  HANDLER TmpHandle = 0;
   FDESCR  *pFDescr;
 
   pName[0]  =  0;
@@ -2293,7 +2293,7 @@ void      cMemoryFile(void)
   DATA32  ImagePointer;
   DATA32  ISize;
   IP      pImage;
-  HANDLER TmpHandle;
+  HANDLER TmpHandle = 0;
   PRGID   TmpPrgId;
   DATA32  Data32;
 
@@ -3262,7 +3262,7 @@ void      cMemoryFile(void)
       DspStat  =  FAILBREAK;
       if ((Item > 0) && (Item <= CACHE_DEEPT))
       {
-        if (MemoryInstance.Cache[Item - 1])
+        if (MemoryInstance.Cache[Item - 1][0])
         {
           snprintf((char*)pDestination,Lng,"%s",MemoryInstance.Cache[Item - 1]);
           DspStat  =  NOBREAK;
@@ -3425,7 +3425,7 @@ void      cMemoryArray(void)
   PRGID   PrgId;
   IP      TmpIp;
   DATA8   Cmd;
-  HANDLER TmpHandle;
+  HANDLER TmpHandle = 0;
   HANDLER hSource;
   HANDLER hDest;
   void    *pTmp;
@@ -4019,7 +4019,7 @@ void      cMemoryArrayWrite(void)
 {
   DSPSTAT DspStat = FAILBREAK;
   PRGID   TmpPrgId;
-  HANDLER TmpHandle;
+  HANDLER TmpHandle = 0;
   void    *pTmp;
   void    *pValue;
   DESCR   *pDescr;
@@ -4151,7 +4151,7 @@ void      cMemoryArrayRead(void)
 {
   DSPSTAT DspStat = FAILBREAK;
   PRGID   TmpPrgId;
-  HANDLER TmpHandle;
+  HANDLER TmpHandle = 0;
   void    *pTmp;
   DATA32  Index;
   void    *pArray;
@@ -4241,7 +4241,7 @@ void      cMemoryArrayAppend(void)
 {
   DSPSTAT DspStat = FAILBREAK;
   PRGID   TmpPrgId;
-  HANDLER TmpHandle;
+  HANDLER TmpHandle = 0;
   void    *pTmp;
   void    *pValue;
   DESCR   *pDescr;

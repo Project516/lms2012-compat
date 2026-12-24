@@ -1,15 +1,15 @@
 Source: lms2012-compat
 Priority: optional
 Maintainer: David Lechner <david@lechnology.com>
-Build-Depends: debhelper (>= 9.0.0), dh-systemd, cmake, pkg-config,
+Build-Depends: debhelper-compat (= 13), cmake, pkg-config,
     lmsasm (>= 1.2.0), sox, imagemagick, pandoc,
     libasound2-dev, libdbus-1-dev, libglib2.0-dev,
     libgrx-3.0-dev, libudev-dev, libusb-1.0-0-dev
-Standards-Version: 3.9.8
+Standards-Version: 4.7.2
 Section: embedded
-Homepage: https://github.com/ev3dev/lms2012-compat
-Vcs-Git: https://github.com/ev3dev/lms2012-compat.git
-Vcs-Browser: https://github.com/ev3dev/lms2012-compat
+Homepage: https://github.com/Project516/lms2012-compat
+Vcs-Git: https://github.com/Project516/lms2012-compat.git
+Vcs-Browser: https://github.com/Project516/lms2012-compat
 
 Package: lms2012-compat
 Architecture: armel armhf i386
