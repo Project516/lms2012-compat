@@ -475,7 +475,10 @@ UWORD cComReadBuffer(UBYTE *pBuffer, UWORD Size)
     if (FD_ISSET(ComInstance.Cmdfd, &Cmdfds)) {
         ret = read(ComInstance.Cmdfd, pBuffer, Size);
         if (ret < 0) {
-            perror("cComReadBuffer read failed");
+            // no PC is connected
+            if (errno != ESHUTDOWN) {
+                perror("cComReadBuffer read failed");
+            }
             return 0;
         }
         return ret;

@@ -1,3 +1,9 @@
+lms2012-compat (1.99.8+ev3dev1) trixie; urgency=medium
+
+  * Do not fill the log with errors while no PC is connected.
+
+ -- Project516 <138796702+Project516@users.noreply.github.com>  Fri, 25 Dec 2026 23:00:00 +0000
+
 lms2012-compat (1.99.8) trixie; urgency=medium
 
   * Build for trixie.
