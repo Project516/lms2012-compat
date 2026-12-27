@@ -6,5 +6,5 @@ BindsTo=dev-%i.device
 
 [Service]
 Type=forking
-# N_D_UART in the ev3dev kernel
-ExecStart=/usr/sbin/ldattach 32 /dev/%I
+# The number of the line discipline differs between ev3dev kernels
+ExecStart=/bin/sh -c 'exec /usr/sbin/ldattach "$$(sed -n "s/^n_d_uart *//p" /proc/tty/ldiscs)" /dev/%I'
